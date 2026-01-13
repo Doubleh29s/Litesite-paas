@@ -56,10 +56,10 @@ graph TD
   - K3s (作为运行时集群)
 
 ### 2. 初始化环境
-进入 `opensource` 目录：
+进入 项目 目录：
 
 ```bash
-cd opensource
+cd 
 ```
 
 **步骤 A: 安装与配置 K3s**
