@@ -82,7 +82,7 @@ metadata:
   namespace: default
 spec:
   rules:
-    - host: api.litesite.local # 请确保修改为你自己的域名
+    - host: api.litesite.local # 请确保“litesite.local”修改为你自己的域名
       http:
         paths:
           - path: /

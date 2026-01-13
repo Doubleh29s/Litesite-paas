@@ -45,7 +45,7 @@ metadata:
     kubernetes.io/ingress.class: traefik
 spec:
   rules:
-    - host: litesite.local #修改为你的域名
+    - host: litesite.litesite.local # 把“litesite.local”修改为你的域名
       http:
         paths:
           - path: /

@@ -87,7 +87,7 @@ bash "init k3s/start.sh"
    ```
 
 3. **修改 Kubernetes 资源文件**:
-   为了让 Ingress 正确路由，你需要手动修改 YAML 文件中的 `host` 字段以匹配你的域名。
+   为了让 Ingress 正确路由，你需要手动修改 YAML 文件中的 `host` 字段以匹配你的域名,`litesite.local`改为你的域名。
    - **`backend/k8s-deploy.yaml`**:
      ```yaml
      spec:
@@ -98,7 +98,7 @@ bash "init k3s/start.sh"
      ```yaml
      spec:
        rules:
-         - host: litesite.local      # <--- 修改这里
+         - host: litesite.litesite.local      # <--- 修改这里
      ```
 
 ### 3. 部署管控平台
@@ -124,7 +124,7 @@ chmod +x deploy_frontend.sh
 
    - **核心配置**:
      - 在 Cloudflare 控制台添加 Public Hostname:
-       - **子域名**: `*` (通配符，用于匹配所有生成的应用子域)
+       - **子域名**: `*` (通配符，用于匹配所有生成的应用子域) 可能dns要自己添加，使用通配符cloudflare不会自动添加dns，导致tunnel无效
        - **域名**: `your-domain.com`
        - **服务类型**: `HTTP`
        - **URL**: `traefik.kube-system.svc.cluster.local:80` (指向 K3s 默认的 Ingress 控制器)
@@ -133,7 +133,7 @@ chmod +x deploy_frontend.sh
    > **注意**: Cloudflare Tunnel 以 Pod 形式运行在集群内部。
 
    ```bash
-   kubectl apply -f cloudfalred.yaml
+   kubectl apply -f cloudflared.yaml
    ```
 
 ---
@@ -144,13 +144,14 @@ chmod +x deploy_frontend.sh
 
 
 
-> **测试包说明**: 根目录下的 `user_app.zip` 是一个预置的测试代码包（包含 Demo Web 服务和 Dockerfile），可用于首次部署测试以验证流程。
+> **测试包说明**: 根目录下的 `user_app.zip` 是一个预置的todolist页面的测试代码包（包含Dockerfile），可用于首次部署测试以验证流程。
 
 
 
 1. **访问平台**:
+   - **前端访问入口**: 打开浏览器访问 `https://litesite.your-domain.com`。
+   - **后端调试入口**: 访问 `https://api.your-domain.com/docs` 查看 Swagger 文档。
 
- 打开浏览器访问前端域名 (如 `https://your-domain.com`)。
 2. **上传应用**:
    - 准备一个包含 `Dockerfile` 的 Python/Nodejs/Go 项目压缩包。
    - 在页面上传该压缩包。
@@ -159,7 +160,24 @@ chmod +x deploy_frontend.sh
    - Kaniko 会下载依赖并构建镜像。
 4. **访问应用**:
    - 构建成功后，应用会自动启动。
-   - 访问生成的子域名 (如 `https://litesite-app01.your-domain.com`)。
+   - 访问生成的子域名 (如 `https://litesite-实例id.your-domain.com`)。
+
+---
+
+## 🔍 域名配置分析与排错
+
+> **关键提示**: 很多访问 404 或 502 问题都源于域名配置不一致。请检查以下几点：
+
+1. **Ingress Host 匹配**: 
+   - 检查 `backend/k8s-deploy.yaml` 中的 `host` 字段是否已修改为 `api.your-domain.com`。
+   - 检查 `frontend/frontend-k8s.yaml` 中的 `host` 字段是否已修改为 `litesite.your-domain.com`。
+
+2. **Cloudflare Tunnel 配置**:
+   - 确保在 Cloudflare Dashboard 中配置了域名 `*.your-domain.com`
+   - Service URL 应指向 `http://traefik.kube-system.svc.cluster.local:80`。
+
+3. **环境变量一致性**:
+   - 前端 `.env` 中的 `VITE_API_BASE_URL` 必须指向正确的后端域名 (如 `https://api.your-domain.com`)，否则前端无法登录或上传。
 
 ---
 
