@@ -1,0 +1,57 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: litesite-frontend
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: litesite-frontend
+  template:
+    metadata:
+      labels:
+        app: litesite-frontend
+    spec:
+      containers:
+        - name: litesite-frontend
+          image: litesite-frontend:latest
+          imagePullPolicy: Never  # 强制使用本地镜像
+          ports:
+            - containerPort: 80
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: litesite-frontend-service
+  namespace: default
+spec:
+  selector:
+    app: litesite-frontend
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
+  type: ClusterIP
+
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: litesite-frontend-ingress
+  namespace: default
+  annotations:
+    kubernetes.io/ingress.class: traefik
+spec:
+  rules:
+    - host: litesite.local #修改为你的域名
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: litesite-frontend-service
+                port:
+                  number: 80

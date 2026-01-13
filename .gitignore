@@ -1,0 +1,25 @@
+# 环境配置文件
+.env
+.env.local
+.env.*.local
+
+# Python 缓存与环境
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+.env/
+
+# Node/Frontend 依赖与产物
+node_modules/
+dist/
+build/
+.cache/
+
+# 操作系统与编辑器
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.bak

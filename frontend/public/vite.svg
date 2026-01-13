@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- 极简 V 反向标志 (^) -->
+  <!-- 使用粗线条和圆角连接，展现现代科技感 -->
+  <path 
+    d="M20 70 L50 30 L80 70" 
+    fill="none" 
+    stroke="#ffffff" 
+    stroke-width="12" 
+    stroke-linecap="round" 
+    stroke-linejoin="round"
+  />
+</svg>
